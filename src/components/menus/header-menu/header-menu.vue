@@ -45,30 +45,35 @@
                             type="button"
                             v-tooltip.right="t('newDocumentTooltip')"
                             @click="requestNewDocument()"
+                            data-event-new-document-clicked
                         >{{ t( "new" ) }}</button>
                     </li>
                     <li>
                         <button
                             type="button"
                             @click="openFileSelector()"
+                            data-event-file-selector-clicked
                         >{{ t( "open" ) }}</button>
                     </li>
                     <li v-if="hasDropbox">
                         <button
                             type="button"
                             @click="initDropbox()"
+                            data-event-dropbox-open-clicked
                         >{{ t( "openDropboxDocument" ) }}</button>
                     </li>
                     <li v-if="hasDrive">
                         <button
                             type="button"
                             @click="initDrive()"
+                            data-event-google-drive-open-clicked
                         >{{ t( "openDriveDocument" ) }}</button>
                     </li>
                     <li v-if="hasS3">
                         <button
                             type="button"
                             @click="initS3()"
+                            data-event-s3-open-clicked
                         >{{ t( "openS3Document" ) }}</button>
                     </li>
                     <li>
@@ -77,6 +82,7 @@
                             type="button"
                             :disabled="noDocumentsAvailable"
                             @click="requestDocumentClose()"
+                            data-event-document-close-clicked
                         >{{ t( "close" ) }}</button>
                     </li>
                     <li>
@@ -85,6 +91,7 @@
                             type="button"
                             :disabled="noDocumentsAvailable"
                             @click="requestDocumentExport()"
+                            data-event-document-save-clicked
                         >{{ t( "save" ) }}</button>
                     </li>
                     <li>
@@ -93,6 +100,7 @@
                             type="button"
                             :disabled="noDocumentsAvailable"
                             @click="requestImageExport()"
+                            data-event-image-export-clicked
                         >{{ t( "exportImage" ) }}</button>
                     </li>
                     <input
@@ -118,6 +126,7 @@
                             type="button"
                             :disabled="!canUndo"
                             @click="navigateHistory('undo')"
+                            data-event-undo-clicked
                         >{{ t( "undo" ) }}</button>
                     </li>
                     <li>
@@ -126,6 +135,7 @@
                             type="button"
                             :disabled="!canRedo"
                             @click="navigateHistory('redo')"
+                            data-event-redo-clicked
                         >{{ t( "redo" ) }}</button>
                     </li>
                     <li>
@@ -134,6 +144,7 @@
                             type="button"
                             :disabled="!hasSelection"
                             @click="requestSelectionCut()"
+                            data-event-selection-cut-clicked
                         >{{ t( "cut" ) }}</button>
                     </li>
                     <li>
@@ -142,6 +153,7 @@
                             type="button"
                             :disabled="!hasSelection"
                             @click="requestSelectionCopy({ merged: false })"
+                            data-event-selection-copy-clicked
                         >{{ t( "copy" ) }}</button>
                     </li>
                     <li>
@@ -149,6 +161,7 @@
                             type="button"
                             :disabled="!hasSelection"
                             @click="requestSelectionCopy({ merged: true })"
+                            data-event-selection-copy-merged-clicked
                         >{{ t( "copyMerged" ) }}</button>
                     </li>
                     <li>
@@ -156,6 +169,7 @@
                             type="button"
                             :disabled="!hasClipboard || !activeDocument"
                             @click="pasteSelection()"
+                            data-event-selection-paste-clicked
                         >{{ t( "pasteAsNewLayer" ) }}</button>
                     </li>
                     <li>
@@ -163,6 +177,7 @@
                             type="button"
                             :disabled="!hasSelection || !activeLayer"
                             @click="deleteInSelection()"
+                            data-event-selection-delete-clicked
                         >{{ t( "clear" ) }}</button>
                     </li>
                     <li>
@@ -170,6 +185,7 @@
                             type="button"
                             :disabled="!hasSelection || !activeLayer"
                             @click="strokeSelection()"
+                            data-event-selection-stroke-clicked
                         >{{ t( "stroke" ) }}</button>
                     </li>
                 </ul>
@@ -186,6 +202,7 @@
                             type="button"
                             :disabled="noDocumentsAvailable"
                             @click="requestDocumentResize()"
+                            data-event-document-resize-clicked
                         >{{ t( "resizeDocument" ) }}</button>
                     </li>
                     <li>
@@ -193,6 +210,7 @@
                             type="button"
                             :disabled="noDocumentsAvailable"
                             @click="requestCanvasResize()"
+                            data-event-canvas-resize-clicked
                         >{{ t( "canvasSize" ) }}</button>
                     </li>
                     <li>
@@ -200,6 +218,7 @@
                             type="button"
                             :disabled="!hasSelection"
                             @click="requestCropToSelection()"
+                            data-event-crop-to-selection-clicked
                         >{{ t( "cropToSelection" ) }}</button>
                     </li>
                     <li>
@@ -207,6 +226,7 @@
                             type="button"
                             :disabled="noDocumentsAvailable"
                             @click="requestGridToLayers()"
+                            data-event-grid-to-layers-clicked
                         >{{ t( "sliceGridToLayers" ) }}</button>
                     </li>
                     <li>
@@ -214,6 +234,7 @@
                             type="button"
                             :disabled="noDocumentsAvailable"
                             @click="requestPropertiesEdit()"
+                            data-event-edit-properties-clicked
                         >{{ t( "properties" ) }}</button>
                     </li>
                 </ul>
@@ -239,6 +260,7 @@
                             type="button"
                             :disabled="!activeLayer"
                             @click="selectAll()"
+                            data-event-select-all-clicked
                         >{{ t( "selectAll" ) }}</button>
                     </li>
                     <li>
@@ -247,6 +269,7 @@
                             type="button"
                             :disabled="!hasSelection"
                             @click="clearSelection()"
+                            data-event-selection-clear-clicked
                         >{{ t( "deselectAll" ) }}</button>
                     </li>
                     <li>
@@ -255,6 +278,7 @@
                             type="button"
                             :disabled="!hasSelection"
                             @click="invertSelection()"
+                            data-event-selection-invert-clicked
                         >{{ t( "invertSelection" ) }}</button>
                     </li>
                     <li>
@@ -262,6 +286,7 @@
                             type="button"
                             :disabled="!hasSelection"
                             @click="requestSelectionExpand()"
+                            data-event-selection-expand-clicked
                         >{{ t( "expandSelection" ) }}</button>
                     </li>
                     <li>
@@ -269,6 +294,7 @@
                             type="button"
                             :disabled="!hasSelection"
                             @click="requestSelectionShrink()"
+                            data-event-selection-shrink-clicked
                         >{{ t( "shrinkSelection" ) }}</button>
                     </li>
                     <li>
@@ -276,6 +302,7 @@
                             type="button"
                             :disabled="!hasSavedSelections"
                             @click="requestSelectionLoad()"
+                            data-event-selection-load-clicked
                         >{{ t( "loadSelection" ) }}</button>
                     </li>
                     <li>
@@ -283,6 +310,7 @@
                             type="button"
                             :disabled="!hasSelection"
                             @click="requestSelectionSave()"
+                            data-event-selection-save-clicked
                         >{{ t( "saveSelection" ) }}</button>
                     </li>
                 </ul>
@@ -292,6 +320,7 @@
                 <a
                     class="title"
                     @click.prevent="openPreferences()"
+                    data-event-preferences-clicked
                 >{{ t( "preferences" ) }}</a>
             </li>
             <!-- view menu -->
@@ -306,6 +335,7 @@
                             type="button"
                             :class="{ checked: snapAlign }"
                             @click="canSnapAndAlign = !canSnapAndAlign"
+                            data-event-snap-and-align-toggled
                         >{{ t( "snapAlign" ) }}</button>
                     </li>
                     <li>
@@ -313,6 +343,7 @@
                             type="button"
                             :class="{ checked: antiAlias }"
                             @click="useAntiAlias = !useAntiAlias"
+                            data-event-anti-alias-toggled
                         >{{ t( "antiAlias" ) }}</button>
                     </li>
                     <li>
@@ -321,6 +352,7 @@
                             :class="{ checked: useTracing }"
                             :disabled="!canUseTracing"
                             @click="useTracing = !useTracing"
+                            data-event-tracing-toggled
                         >{{ t( "useTracing" ) }}</button>
                     </li>
                     <li>
@@ -329,6 +361,7 @@
                             :class="{ checked: pixelGrid }"
                             :disabled="!canUsePixelGrid"
                             @click="usePixelGrid = !usePixelGrid"
+                            data-event-pixel-grid-toggled
                         >{{ t( "pixelGrid" ) }}</button>
                     </li>
                 </ul>
@@ -354,7 +387,7 @@
             </li>
             <!-- help menu -->
             <li>
-                <a href="https://www.igorski.nl/bitmappery/help" target="_blank" class="title" @click="close()">{{ t( "help" ) }}</a>
+                <a href="https://www.igorski.nl/bitmappery/help" target="_blank" class="title" @click="close()" data-event-help-clicked>{{ t( "help" ) }}</a>
             </li>
         </ul>
         <!-- fullscreen button -->
@@ -364,6 +397,7 @@
             ref="fullscreenBtn"
             class="fullscreen-button"
             :title="t( isFullscreen ? 'minimize' : 'maximize' )"
+            data-event-fullscreen-toggled
         >
             <img
                 v-if="isFullscreen"

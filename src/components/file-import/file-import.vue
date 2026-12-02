@@ -32,6 +32,7 @@
                     type="button"
                     class="button button--primary button--block new-document-button"
                     @click="requestNewDocument()"
+                    data-event-new-document-clicked
                 >{{ t( "createNewDocument" ) }}</button>
                 <div class="file-fieldset">
                     <p>{{ t( "orImportFile" ) }}</p>
@@ -44,6 +45,7 @@
                             type="button"
                             class="button button--block button--third-party dropbox"
                             @click="dropbox = true"
+                            data-event-dropbox-open-clicked
                         >{{ t( "importFromDropbox" ) }}</button>
                         <component :is="dropboxImportType" />
                     </template>
@@ -54,6 +56,7 @@
                             type="button"
                             class="button button--block button--third-party drive"
                             @click="drive = true"
+                            data-event-google-drive-open-clicked
                         >{{ t( "importFromGoogleDrive" ) }}</button>
                         <component :is="driveImportType" />
                     </template>
@@ -64,6 +67,7 @@
                             type="button"
                             class="button button--block button--third-party s3"
                             @click="s3 = true"
+                            data-event-s3-open-clicked
                         >{{ t( "importFromAwsS3" ) }}</button>
                         <component :is="s3ImportType" />
                     </template>

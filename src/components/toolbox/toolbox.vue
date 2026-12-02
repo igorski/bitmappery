@@ -32,6 +32,7 @@
                 type="button"
                 class="component__header-button"
                 @click="collapsed = !collapsed"
+                data-event-toolbox-collapse-toggled
             >{{ collapsed ? '+' : '-' }}</button>
         </div>
         <!-- click.stop.prevent is to prevent document scroll on double tap on iOS -->
@@ -50,6 +51,7 @@
                 :title="t('undo')"
                 :disabled="!canUndo"
                 @click="undo()"
+                data-event-toolbox-undo-clicked
             >
                 <img src="@/assets-inline/images/icon-history.svg" />
             </button>
@@ -60,6 +62,7 @@
                 :title="t('redo')"
                 :disabled="!canRedo"
                 @click="redo()"
+                data-event-toolbox-redo-clicked
             >
                 <img src="@/assets-inline/images/icon-history.svg" class="mirrored" />
             </button>
@@ -88,6 +91,7 @@
                         @click="handleToolClick( tool )"
                         @touchstart="handleToolTouchStart( $event, group.name )"
                         @touchend="handleToolTouchEnd( $event, tool, group.name )"
+                        :[`data-event-tool-${tool.type}-clicked`]="true"
                     >
                         <img
                             :src="`./assets/icons/tool-${tool.icon}.svg`"

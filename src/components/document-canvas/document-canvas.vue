@@ -42,6 +42,7 @@
                 type="button"
                 class="component__header-button"
                 @click="requestDocumentClose()"
+                data-event-document-close-clicked
             >&#215;</button>
             <div
                 ref="canvasContainer"
