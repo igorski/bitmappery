@@ -33,16 +33,55 @@
             :accept="acceptedFileTypes"
             @change="handleFileSelect"
         />
+        <details class="image-result">
+            <summary>{{ t( "importResult" ) }}</summary>
+            <label for="image-job">{{ t( "resultLabel" ) }}</label>
+            <textarea
+                id="image-job"
+                rows="3"
+                maxlength="131072"
+                v-model="receipt"
+                :disabled="busy"
+                @input="failed = false"
+                spellcheck="false"
+            ></textarea>
+            <p v-if="failed" role="alert">{{ t( "resultError" ) }}</p>
+            <button
+                type="button"
+                class="button button--secondary button--block"
+                :disabled="busy || !receipt.trim()"
+                @click="importResult()"
+            >{{ t( busy ? "fetchingResult" : "fetchResult" ) }}</button>
+        </details>
     </div>
 </template>
 
 <script lang="ts">
 import { type ComposerTranslation, useI18n } from "vue-i18n";
 import ImageToDocumentManager from "@/mixins/image-to-document-manager";
+import { fetchImageResult } from "@/services/image-result";
+import { loadImageFiles } from "@/services/file-loader-queue";
 import messages from "./messages.json";
 
 export default {
     mixins: [ ImageToDocumentManager ],
+    data: () => ({ receipt: "", busy: false, failed: false }),
+    methods: {
+        async importResult(): Promise<void> {
+            if ( this.busy ) return;
+            this.busy = true;
+            this.failed = false;
+            try {
+                const file = await fetchImageResult( this.receipt );
+                await loadImageFiles( [ file ], this.addLoadedFile.bind( this ));
+                this.receipt = "";
+            } catch {
+                this.failed = true;
+            } finally {
+                this.busy = false;
+            }
+        },
+    },
     setup(): { t: ComposerTranslation } {
         const { t } = useI18n({ messages });
         return { t };
@@ -53,6 +92,15 @@ export default {
 <style lang="scss" scoped>
 @use "@/styles/_mixins";
 @use "@/styles/typography";
+
+.image-result {
+    margin-top: 1em;
+    text-align: left;
+
+    summary { cursor: pointer; }
+    label, textarea { display: block; margin: 0.5em 0; }
+    textarea { width: 100%; box-sizing: border-box; }
+}
 
 #file {
     /* hide this ugly thing, use the label as interaction */
