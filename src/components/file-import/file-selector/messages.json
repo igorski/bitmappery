@@ -1,5 +1,10 @@
 {
     "en-US": {
-        "importLocalFile": "Import local file"
+        "importLocalFile": "Import local file",
+        "importResult": "Import a completed image job",
+        "resultLabel": "Paste PixelDojo or PixelRouter result JSON. Only the first image is downloaded. Never paste an API key.",
+        "resultError": "Check the completed image result or save the image and import it locally.",
+        "fetchResult": "Download image",
+        "fetchingResult": "Downloading…"
     }
 }

@@ -293,3 +293,7 @@ to see whether it gets closer to the JavaScript Web Worker performance. (**NOTE:
 
 As in the current setup the JS solution alone is performant enough _and you would need to write the
 filter code twice_ (once in TypeScript in `src/rendering/filters` and once in C++ in `src/wasm`), the default for WASM is disabled until further request.
+
+### Import a completed image job
+
+In the file chooser, expand **Import a completed image job**. Paste the JSON for a completed PixelDojo or PixelRouter still and choose **Download image**. It follows the normal layer or document preference. The browser requests the first image directly without credentials. Use a local file if the link has expired or cross-origin access is disabled. No job is started and no API key is required.
